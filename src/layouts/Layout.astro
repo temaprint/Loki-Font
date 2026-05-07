@@ -1,0 +1,387 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const SITE_URL = 'https://loki.allbestfonts.com';
+const { title, description = "Discover what font is used in the Loki logo. The Marvel Disney+ series logo uses four fonts: US Angel, Old English Five, ARB 85 Poster Script, and Cloister Black. See each letter's typeface breakdown." } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      "url": SITE_URL,
+      "name": "Loki Font — AllBestFonts",
+      "description": description,
+      "publisher": {
+        "@type": "Organization",
+        "name": "AllBestFonts",
+        "url": "https://allbestfonts.com"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      "url": SITE_URL,
+      "name": title,
+      "description": description,
+      "isPartOf": { "@id": `${SITE_URL}/#website` },
+      "about": {
+        "@type": "CreativeWork",
+        "name": "Loki TV Series Logo",
+        "description": "The Loki logo from the Marvel Disney+ series uses four distinct typefaces for each letter: US Angel (L), Old English Five (O), ARB 85 Poster Script JAN-39 (K), and Cloister Black (I)."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What font is the Loki logo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Loki logo uses four different fonts. The 'L' uses US Angel by Iconian Fonts, the 'O' uses Old English Five by Typographer Mediengestaltung, the 'K' uses ARB 85 Poster Script JAN-39 by Fontry, and the 'I' uses Cloister Black by Typographer Mediengestaltung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What font is used for the L in Loki?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The letter 'L' in the Loki logo uses US Angel by Iconian Fonts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What font is used for the O in Loki?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The letter 'O' in the Loki logo uses Old English Five by Typographer Mediengestaltung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What font is used for the K in Loki?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The letter 'K' in the Loki logo uses ARB 85 Poster Script JAN-39 by Fontry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What font is used for the I in Loki?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The letter 'I' in the Loki logo is similar to the lowercase 'l' in Cloister Black by Typographer Mediengestaltung."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#00e676" />
+    <meta name="author" content="AllBestFonts" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={SITE_URL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="AllBestFonts" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="scanlines"></div>
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo">
+          <span class="logo-letter" data-font="angel">L</span><span class="logo-letter" data-font="old-english">O</span><span class="logo-letter" data-font="poster-script">K</span><span class="logo-letter" data-font="cloister">I</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#fonts">Fonts</a>
+          <a href="#logo">Logo</a>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>&copy; 2026 <a href="https://allbestfonts.com">AllBestFonts.com</a> &mdash; Font identification and showcase. Not affiliated with Marvel or Disney.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: 'US Angel';
+    src: url('/fonts/usangel.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Old English Five';
+    src: url('/fonts/old-english-five.regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'ARB 85 Poster Script';
+    src: url('/fonts/ARB 85 Poster Script JAN-39 FRE.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Cloister Black';
+    src: url('/fonts/CloisterBlack.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --green: #00e676;
+    --green-dim: #00c853;
+    --green-glow: rgba(0, 230, 118, 0.4);
+    --green-subtle: rgba(0, 230, 118, 0.08);
+    --bg: #050505;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-card-hover: rgba(255, 255, 255, 0.06);
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --border: rgba(255, 255, 255, 0.08);
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green-dim) var(--bg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--green);
+    color: var(--bg);
+  }
+
+  a {
+    color: var(--green);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  a:hover {
+    opacity: 0.8;
+  }
+
+  /* Scanlines overlay */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(5, 5, 5, 0.8);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-size: 28px;
+    letter-spacing: 4px;
+    display: flex;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .nav-logo .logo-letter {
+    display: inline-block;
+    transition: transform 0.3s, text-shadow 0.3s;
+  }
+
+  .nav-logo .logo-letter:hover {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  .nav-logo .logo-letter[data-font="angel"] {
+    font-family: 'US Angel', sans-serif;
+    color: var(--green);
+  }
+
+  .nav-logo .logo-letter[data-font="old-english"] {
+    font-family: 'Old English Five', serif;
+    color: var(--green);
+  }
+
+  .nav-logo .logo-letter[data-font="poster-script"] {
+    font-family: 'ARB 85 Poster Script', cursive;
+    color: var(--green);
+  }
+
+  .nav-logo .logo-letter[data-font="cloister"] {
+    font-family: 'Cloister Black', serif;
+    color: var(--green);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--green);
+    opacity: 1;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  .footer a {
+    color: var(--green);
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glitch {
+    0%, 100% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    92% { opacity: 1; }
+    93% { opacity: 0.8; }
+    94% { opacity: 1; }
+    96% { opacity: 0.9; }
+    97% { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px var(--green-subtle); }
+    50% { box-shadow: 0 0 40px var(--green-glow); }
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.8s ease-out both;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      gap: 20px;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo {
+      font-size: 22px;
+    }
+  }
+</style>

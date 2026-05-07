@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loki.allbestfonts.com/sitemap.xml
