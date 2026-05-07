@@ -91,18 +91,6 @@ npm run build
 npm run preview
 ```
 
-## Deployment
-
-```bash
-./deploy.sh
-```
-
-The script builds the site and rsyncs `dist/` to:
-
-```
-web2tema@78.47.11.201:/home/web2tema/web/loki.allbestfonts.com/public_html/
-```
-
 ---
 
 ## License
